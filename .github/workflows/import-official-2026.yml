@@ -1,0 +1,34 @@
+name: Import official 2026 WAJO archive (staging only)
+on:
+  push:
+    branches: ['archive/official-2026']
+permissions: {}
+jobs:
+  import:
+    if: github.repository == 'SimonRJ/wajo-trainer' && github.ref == 'refs/heads/archive/official-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: archive/official-2026
+      - name: Install pinned PDF dependency
+        run: python -m pip install PyMuPDF==1.26.7
+      - name: Run importer fixture tests
+        run: PYTHONDONTWRITEBYTECODE=1 python tools/test-import-wajo-2026.py
+      - name: Download and verify official source, generate archive
+        run: PYTHONDONTWRITEBYTECODE=1 python tools/import-wajo-2026.py --repo . --patch "$RUNNER_TEMP/wajo-2026-final.patch"
+      - name: Verify complete archive again
+        run: |
+          sha256sum -c papers/SHA256SUMS
+          node tools/check-exams.mjs
+          git diff --check
+      - name: Commit verified files to staging branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- papers/wajo-2026-questions.pdf papers/wajo-2026-solutions.pdf papers/SHA256SUMS data/wajo/team-papers.json data/wajo/team-solutions.json data/wajo/2026-questions.json data/wajo/papers.json app.js exam.mjs exam-pdf.mjs index.html README.md tools/check-exams.mjs
+          git commit -m "Import verified official 2026 WAJO papers and team examination"
+          git push origin HEAD:refs/heads/archive/official-2026
