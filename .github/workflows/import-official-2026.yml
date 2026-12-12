@@ -19,7 +19,10 @@ jobs:
       - name: Run importer fixture tests
         run: PYTHONDONTWRITEBYTECODE=1 python tools/test-import-wajo-2026.py
       - name: Download and verify official source, generate archive
-        run: PYTHONDONTWRITEBYTECODE=1 python tools/import-wajo-2026.py --repo . --patch "$RUNNER_TEMP/wajo-2026-final.patch"
+        run: |
+          curl --fail --silent --show-error --max-time 45 'https://enrichedmaths.maths.uwa.edu.au/wajo/qnsandsolns/wajo26qnsoln.pdf?utm_source=chatgpt.com' -o "$RUNNER_TEMP/wajo26qnsoln.pdf"
+          echo "745c81dfa1989139fc204e523aa61de4bc3cf4b368708d3805ed473c63a1c68e  $RUNNER_TEMP/wajo26qnsoln.pdf" | sha256sum -c -
+          PYTHONDONTWRITEBYTECODE=1 python tools/import-wajo-2026.py --repo . --source "$RUNNER_TEMP/wajo26qnsoln.pdf" --patch "$RUNNER_TEMP/wajo-2026-final.patch"
       - name: Verify complete archive again
         run: |
           sha256sum -c papers/SHA256SUMS
