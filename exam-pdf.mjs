@@ -8,7 +8,7 @@ function openPdf(file) {
     throw new Error('Unknown archive PDF.');
   }
   if (!documents.has(file)) {
-    const loading = getDocument({ url: file, isEvalSupported: false, enableXfa: false }).promise;
+    const loading = getDocument({ url: file.includes('wajo-2026-') ? `${file}?v=official-2026` : file, isEvalSupported: false, enableXfa: false }).promise;
     documents.set(file, loading);
     loading.catch(() => documents.delete(file));
   }
