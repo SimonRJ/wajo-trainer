@@ -168,7 +168,7 @@ function activate(paper, root) {
 function loadPaperPages(root) {
   const pages = [...root.querySelectorAll('[data-paper-file]')];
   if (!pages.length) return Promise.resolve();
-  return import('./exam-pdf.mjs?v=security')
+  return import('./exam-pdf.mjs?v=official-2026')
     .then(({ renderPaperPage }) => Promise.all(pages.map(renderPaperPage)))
     .catch(() => pages.forEach(page => {
       page.removeAttribute('aria-busy');
@@ -206,7 +206,7 @@ export function createExamCentre({ app, show, mocks, onMockResult, onExamActivit
 
   async function loadJson(path) {
     if (!cache.has(path)) {
-      cache.set(path, fetch(`${BANK}${path}?v=training`).then(response => {
+      cache.set(path, fetch(`${BANK}${path}?v=official-2026`).then(response => {
         if (!response.ok) throw new Error('Could not load this paper. Check your connection and try again.');
         return response.json();
       }).catch(error => {
@@ -274,10 +274,9 @@ export function createExamCentre({ app, show, mocks, onMockResult, onExamActivit
         <a href="#/exams/team"${teamsOnly ? ' aria-current="page"' : ''}>Team papers</a>
       </nav>`}
       ${mocksOnly ? '' : `<section aria-labelledby="past-paper-title">
-        <h2 id="past-paper-title">${teamsOnly ? 'Team papers · 2000–2025' : 'Individual papers · 2000–2026'}</h2>
+        <h2 id="past-paper-title">${teamsOnly ? 'Team papers · 2000–2026' : 'Individual papers · 2000–2026'}</h2>
         <div class="exam-paper-grid">${past.filter(paper => Boolean(paper.team) === teamsOnly)
           .map(paper => paperCard(paper, state)).join('')}</div>
-        ${teamsOnly ? '<p class="sub">The 2026 team paper is awaiting a verified copy.</p>' : ''}
         <p class="exam-credit">Source: WAJO (Western Australian Junior Mathematics Olympiad).
           <a href="#/past">Browse question papers and solutions</a></p>
         </section>`}

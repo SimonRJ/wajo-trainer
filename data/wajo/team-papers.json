@@ -1,6 +1,170 @@
 {
   "papers": [
     {
+      "id": "wajo-2026-team",
+      "year": 2026,
+      "title": "WAJO 2026 Team",
+      "entries": 8,
+      "questions": 8,
+      "marks": null,
+      "minutes": 50,
+      "team": true,
+      "referencePages": [
+        [
+          3,
+          61.04,
+          37.82,
+          537.72,
+          773.82
+        ],
+        [
+          4,
+          61.04,
+          43.64,
+          537.72,
+          770.91
+        ]
+      ],
+      "solutionPage": 10,
+      "content": [
+        {
+          "id": "wajo26_team_qA",
+          "number": "A",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              3,
+              63.95,
+              174.55,
+              531.91,
+              770.91
+            ],
+            [
+              4,
+              61.04,
+              46.55,
+              537.72,
+              232.73
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qB",
+          "number": "B",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              237.38,
+              537.72,
+              307.78
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qC",
+          "number": "C",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              311.85,
+              537.72,
+              378.18
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qD",
+          "number": "D",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              385.75,
+              537.72,
+              445.09
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qE",
+          "number": "E",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              452.07,
+              537.72,
+              538.18
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qF",
+          "number": "F",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              544.58,
+              537.72,
+              587.64
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qG",
+          "number": "G",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              594.04,
+              537.72,
+              666.18
+            ]
+          ]
+        },
+        {
+          "id": "wajo26_team_qH",
+          "number": "H",
+          "marks": null,
+          "answerFormat": "written",
+          "workingRequired": true,
+          "pages": [
+            [
+              4,
+              61.04,
+              672.0,
+              537.72,
+              756.36
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "wajo-2025-team",
       "year": 2025,
       "title": "WAJO 2025 Team",

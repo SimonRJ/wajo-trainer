@@ -1,5 +1,5 @@
 /* WAJO Trainer — progress stays in this browser. */
-import { createExamCentre } from './exam.mjs?v=security';
+import { createExamCentre } from './exam.mjs?v=official-2026';
 import { studyTopics } from './exam-training.mjs';
 import { cleanProgress, validateProgressBackup } from './practice-progress.mjs';
 (function () {
@@ -263,8 +263,7 @@ import { cleanProgress, validateProgressBackup } from './practice-progress.mjs';
 
   /* ---------- past-paper downloads and score tracker ---------- */
   var REBUILT_PAPERS = {
-    2006: "Reconstructed questions · official solutions",
-    2026: "Reconstructed individual round · team paper pending"
+    2006: "Reconstructed questions · official solutions"
   };
   function past() {
     var S = load(); S.past = S.past || {};
@@ -278,10 +277,10 @@ import { cleanProgress, validateProgressBackup } from './practice-progress.mjs';
         '<div class="paper-archive-heading"><h2 id="past-' + y + '">' + y + '</h2><span>' +
         (REBUILT_PAPERS[y] || "Official pages · individual and team") + '</span></div>' +
         '<div class="paper-archive-links">' +
-        '<a href="' + path + 'questions.pdf' + (y === 2026 ? '?v=2025-layout' : '') + '" target="_blank" rel="noopener" aria-label="WAJO ' + y + ' question paper (PDF)">Question paper <small>PDF</small></a>' +
-        '<a href="' + path + 'solutions.pdf" target="_blank" rel="noopener" aria-label="WAJO ' + y + ' worked solutions (PDF)">Worked solutions <small>PDF</small></a>' +
+        '<a href="' + path + 'questions.pdf' + (y === 2026 ? '?v=official-2026' : '') + '" target="_blank" rel="noopener" aria-label="WAJO ' + y + ' question paper (PDF)">Question paper <small>PDF</small></a>' +
+        '<a href="' + path + 'solutions.pdf' + (y === 2026 ? '?v=official-2026' : '') + '" target="_blank" rel="noopener" aria-label="WAJO ' + y + ' worked solutions (PDF)">Worked solutions <small>PDF</small></a>' +
         '<a href="#/exam/wajo-' + y + '" aria-label="Sit WAJO ' + y + ' individual paper online">Sit individual</a>' +
-        (y <= 2025 ? '<a href="#/exam/wajo-' + y + '-team" aria-label="Sit WAJO ' + y + ' team paper online">Sit team</a>' : '') + '</div>' +
+        (y <= 2026 ? '<a href="#/exam/wajo-' + y + '-team" aria-label="Sit WAJO ' + y + ' team paper online">Sit team</a>' : '') + '</div>' +
         '<div class="paper-archive-progress"><label>My score <input class="ans ps" inputmode="numeric" data-y="' + y +
         '" value="' + score + '"></label><label><input type="checkbox" class="pd" data-y="' + y + '"' +
         (r.done ? " checked" : "") + '> Done</label></div></li>';
@@ -290,7 +289,7 @@ import { cleanProgress, validateProgressBackup } from './practice-progress.mjs';
       '<div class="timer"><span id="tleft" role="timer">100:00</span><button class="btn small" id="practice-timer">Start 100-minute individual timer</button></div>' +
       '<p class="sub"><span id="paper-archive-done">' + done + '</span> of 27 past papers done</p>' +
       '<ul class="paper-archive" aria-label="WAJO papers by year">' + rows + '</ul>' +
-      '<p class="sub">Source: WAJO (Western Australian Junior Mathematics Olympiad). The 2026 individual round was reconstructed from the ProblemSolvingEducation practice compilation.</p>');
+      '<p class="sub">Source: WAJO (Western Australian Junior Mathematics Olympiad). The 2026 archive uses the official UWA competition pages for both rounds.</p>');
     app.querySelectorAll(".ps").forEach(function (i) { i.oninput = function () { var r = S.past[i.dataset.y] = S.past[i.dataset.y] || {}; var v = parseAns(i.value); if (v === null) delete r.score; else r.score = v; save(); touchDay(); }; });
     app.querySelectorAll(".pd").forEach(function (c) { c.onchange = function () {
       (S.past[c.dataset.y] = S.past[c.dataset.y] || {}).done = c.checked ? 1 : 0;

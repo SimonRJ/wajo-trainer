@@ -13,7 +13,7 @@ const { papers } = await read('data/wajo/papers.json');
 const { papers: teamPapers } = await read('data/wajo/team-papers.json');
 const teamSolutions = await read('data/wajo/team-solutions.json');
 assert.deepEqual(papers.map(paper => paper.year), Array.from({ length: 27 }, (_, index) => 2026 - index));
-assert.deepEqual(teamPapers.map(paper => paper.year), Array.from({ length: 26 }, (_, index) => 2025 - index));
+assert.deepEqual(teamPapers.map(paper => paper.year), Array.from({ length: 27 }, (_, index) => 2026 - index));
 
 const pdfPaths = papers.flatMap(paper => ['questions', 'solutions'].map(kind => `papers/wajo-${paper.year}-${kind}.pdf`)).sort();
 const archiveFiles = await readdir(new URL('papers/', root), { withFileTypes: true });
@@ -100,7 +100,21 @@ for (const paper of teamPapers) {
   }
 }
 assert.equal(byYear.get(2021).solutions.wajo21_q12.answer, 35);
-assert.equal(papers[0].marks, 41);
+assert.equal(papers[0].marks, 40);
+assert.equal(byYear.get(2026).questions[7].marks, 2);
+assert.deepEqual(Object.values(byYear.get(2026).solutions).map(key => key.answer), [84, 15, 7, 373, 11, 30, 30, 856, 30, 54, 36, 80, 26, 144, 336, 72]);
+const officialTeam = teamPapers[0];
+assert.equal(officialTeam.id, 'wajo-2026-team');
+assert.equal(officialTeam.minutes, 50);
+assert.equal(officialTeam.marks, null);
+assert.equal(officialTeam.solutionPage, 10);
+assert.deepEqual(officialTeam.content.map(q => q.number), [...'ABCDEFGH']);
+assert(officialTeam.content.every(q => q.workingRequired && q.marks === null && q.pages.every(p => p[0] === 3 || p[0] === 4)));
+assert.deepEqual(officialTeam.referencePages.map(p => p[0]), [3, 4]);
+const officialKeys = teamSolutions[officialTeam.id];
+assert(Object.values(officialKeys).every(key => key.answer === null && key.pages.every(p => p[0] >= 10 && p[0] <= 13)));
+assert.deepEqual(Object.values(officialKeys).map(key => key.pages.map(p => p[0])), [[10],[10],[10],[10,11],[11],[11],[11,12],[12,13]]);
+assert.equal(gradePaper(byYear.get(2026).questions, Object.fromEntries(Object.entries(byYear.get(2026).solutions).map(([id,key]) => [id,{answer:String(key.answer)}])), byYear.get(2026).solutions).score, 40);
 
 const modern = byYear.get(2026);
 const first = modern.questions[0];
